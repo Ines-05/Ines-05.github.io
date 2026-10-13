@@ -1,59 +1,72 @@
-import { ExternalLink, Folder } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import { Project } from "@/data/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="bg-slate-800/60 border border-slate-700/60 hover:border-sky-500/50 rounded-xl p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-500/5 flex flex-col justify-between group">
+    <div className="group relative border border-zinc-800/80 bg-zinc-900/30 hover:bg-zinc-900/60 transition-all duration-300 p-6 sm:p-8 flex flex-col justify-between hover:border-zinc-700">
+      {/* Top Meta Row */}
       <div>
-        <div className="flex items-center justify-between mb-4">
-          <div className="p-2.5 rounded-lg bg-sky-500/10 text-sky-400 group-hover:bg-sky-500/20 transition-colors">
-            <Folder className="w-6 h-6" />
+        <div className="flex items-center justify-between pb-6 border-b border-zinc-800/60 font-mono text-xs text-zinc-500">
+          <div className="flex items-center gap-3">
+            <span className="text-amber-400/90 font-semibold">{project.number}</span>
+            <span>/</span>
+            <span className="uppercase tracking-wider">{project.category}</span>
           </div>
-          <div className="flex items-center gap-3 text-slate-400">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-white transition-colors"
-                aria-label={`GitHub repo for ${project.title}`}
-              >
-                <GithubIcon className="w-5 h-5" />
-              </a>
-            )}
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-sky-400 transition-colors"
-                aria-label={`Live demo for ${project.title}`}
-              >
-                <ExternalLink className="w-5 h-5" />
-              </a>
-            )}
-          </div>
+          <span className="text-zinc-400">{project.year}</span>
         </div>
 
-        <h3 className="text-xl font-bold text-slate-100 mb-2 group-hover:text-sky-400 transition-colors">
-          {project.title}
-        </h3>
+        {/* Project Title & Description */}
+        <div className="pt-6 space-y-3">
+          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-100 group-hover:text-white transition-colors flex items-center justify-between">
+            <span>{project.title}</span>
+          </h3>
 
-        <p className="text-slate-400 text-sm leading-relaxed mb-6">
-          {project.description}
-        </p>
+          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+            {project.description}
+          </p>
+        </div>
       </div>
 
-      <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-700/50">
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="text-xs font-mono font-medium px-2.5 py-1 rounded-md bg-slate-900/60 text-sky-300 border border-slate-700/50"
-          >
-            {tag}
-          </span>
-        ))}
+      {/* Bottom Tags & External Links */}
+      <div className="pt-8 mt-6 border-t border-zinc-800/60 flex flex-wrap items-center justify-between gap-4">
+        {/* Tech Badges */}
+        <div className="flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded border border-zinc-800 bg-zinc-950/80 text-zinc-400"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex items-center gap-3">
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded border border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-600 transition-colors"
+              aria-label={`GitHub repository for ${project.title}`}
+            >
+              <GithubIcon className="w-4 h-4" />
+            </a>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-zinc-700 bg-zinc-100 text-zinc-950 hover:bg-white text-xs font-mono uppercase font-semibold transition-colors"
+            >
+              <span>Explore</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );

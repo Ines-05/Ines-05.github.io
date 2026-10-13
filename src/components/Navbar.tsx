@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, BookOpen, FolderGit2, Home, Mail } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/Icons";
 import { profile } from "@/data/profile";
 
@@ -10,105 +10,115 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-slate-900/80 border-b border-slate-800">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        {/* Brand */}
-        <Link href="/" className="font-bold text-lg sm:text-xl tracking-tight text-white hover:text-sky-400 transition-colors flex items-center gap-2">
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-white font-mono text-sm shadow-md">
-            &lt;/&gt;
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-zinc-950/85 border-b border-zinc-800/80 transition-all">
+      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
+        {/* Brand / Monogram */}
+        <Link
+          href="/"
+          className="group flex items-center gap-2 font-mono text-sm tracking-tight text-zinc-100 hover:text-white transition-colors"
+        >
+          <span className="w-6 h-6 border border-zinc-700 rounded flex items-center justify-center text-xs font-mono text-amber-400/90 group-hover:border-amber-400 transition-colors">
+            ◈
           </span>
-          <span>{profile.name}</span>
+          <span className="font-semibold uppercase tracking-wider text-xs">
+            {profile.name} {profile.surname}
+          </span>
         </Link>
 
+        {/* Center: Live Status Indicator */}
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/60 text-xs font-mono text-zinc-300">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span className="text-zinc-400">{profile.location}</span>
+          <span className="text-zinc-600">/</span>
+          <span className="text-emerald-400/90">{profile.status}</span>
+        </div>
+
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-          <Link href="/" className="hover:text-white transition-colors flex items-center gap-1.5">
-            <Home className="w-4 h-4" />
-            Home
+        <nav className="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-zinc-400">
+          <Link href="/#work" className="hover:text-zinc-100 transition-colors flex items-center gap-1.5">
+            <span className="text-zinc-600 font-sans">01</span>
+            <span>Work</span>
           </Link>
-          <Link href="/#projects" className="hover:text-white transition-colors flex items-center gap-1.5">
-            <FolderGit2 className="w-4 h-4" />
-            Projects
+          <Link href="/articles" className="hover:text-zinc-100 transition-colors flex items-center gap-1.5">
+            <span className="text-zinc-600 font-sans">02</span>
+            <span>Articles</span>
           </Link>
-          <Link href="/articles" className="hover:text-white transition-colors flex items-center gap-1.5">
-            <BookOpen className="w-4 h-4" />
-            Articles
+          <Link href="/#capabilities" className="hover:text-zinc-100 transition-colors flex items-center gap-1.5">
+            <span className="text-zinc-600 font-sans">03</span>
+            <span>Stack</span>
           </Link>
-          <Link href="/#contact" className="hover:text-white transition-colors flex items-center gap-1.5">
-            <Mail className="w-4 h-4" />
-            Contact
+          <Link href="/#contact" className="hover:text-zinc-100 transition-colors flex items-center gap-1.5">
+            <span className="text-zinc-600 font-sans">04</span>
+            <span>Contact</span>
           </Link>
 
-          <div className="h-4 w-px bg-slate-800" />
+          <div className="h-4 w-px bg-zinc-800" />
 
-          {/* Social Links */}
+          {/* Social / External */}
           <a
             href={profile.socials.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white transition-colors"
-            aria-label="GitHub Profile"
+            className="flex items-center gap-1.5 px-3 py-1 rounded border border-zinc-800 bg-zinc-900/40 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors"
           >
-            <GithubIcon className="w-4 h-4" />
+            <GithubIcon className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-3 h-3 text-zinc-500" />
           </a>
         </nav>
 
-        {/* Mobile menu button */}
+        {/* Mobile menu toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 rounded-lg bg-slate-800 text-slate-300 hover:text-white"
+          className="md:hidden p-2 rounded border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-900"
           aria-label="Toggle navigation"
         >
-          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden border-b border-slate-800 bg-slate-900/95 px-4 pt-2 pb-6 flex flex-col gap-3">
+        <div className="md:hidden border-b border-zinc-800 bg-zinc-950 px-6 py-6 flex flex-col gap-4 font-mono text-xs uppercase tracking-wider">
+          <div className="flex items-center gap-2 pb-3 border-b border-zinc-800/80 text-zinc-400">
+            <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span>{profile.status}</span>
+          </div>
+
           <Link
-            href="/"
+            href="/#work"
             onClick={() => setIsOpen(false)}
-            className="px-3 py-2 rounded-md hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2"
+            className="py-2 text-zinc-300 hover:text-white flex items-center justify-between"
           >
-            <Home className="w-4 h-4" />
-            Home
-          </Link>
-          <Link
-            href="/#projects"
-            onClick={() => setIsOpen(false)}
-            className="px-3 py-2 rounded-md hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2"
-          >
-            <FolderGit2 className="w-4 h-4" />
-            Projects
+            <span>01 // Selected Work</span>
+            <span className="text-zinc-600">→</span>
           </Link>
           <Link
             href="/articles"
             onClick={() => setIsOpen(false)}
-            className="px-3 py-2 rounded-md hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2"
+            className="py-2 text-zinc-300 hover:text-white flex items-center justify-between"
           >
-            <BookOpen className="w-4 h-4" />
-            Articles
+            <span>02 // Articles &amp; Writing</span>
+            <span className="text-zinc-600">→</span>
+          </Link>
+          <Link
+            href="/#capabilities"
+            onClick={() => setIsOpen(false)}
+            className="py-2 text-zinc-300 hover:text-white flex items-center justify-between"
+          >
+            <span>03 // Tech Stack</span>
+            <span className="text-zinc-600">→</span>
           </Link>
           <Link
             href="/#contact"
             onClick={() => setIsOpen(false)}
-            className="px-3 py-2 rounded-md hover:bg-slate-800 text-slate-200 hover:text-white flex items-center gap-2"
+            className="py-2 text-zinc-300 hover:text-white flex items-center justify-between"
           >
-            <Mail className="w-4 h-4" />
-            Contact
+            <span>04 // Contact</span>
+            <span className="text-zinc-600">→</span>
           </Link>
-          <div className="pt-2 border-t border-slate-800 flex items-center gap-3 px-3">
-            <a
-              href={profile.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-sky-400 hover:underline"
-            >
-              <GithubIcon className="w-4 h-4" />
-              GitHub
-            </a>
-          </div>
         </div>
       )}
     </header>

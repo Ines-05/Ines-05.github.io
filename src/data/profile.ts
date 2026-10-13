@@ -7,11 +7,13 @@ export interface SocialLinks {
 
 export interface ProfileData {
   name: string;
+  surname?: string;
   role: string;
+  tagline: string;
   bio: string;
   about: string;
-  avatarUrl?: string;
   location: string;
+  status: string;
   socials: SocialLinks;
   skills: {
     category: string;
@@ -20,11 +22,14 @@ export interface ProfileData {
 }
 
 export const profile: ProfileData = {
-  name: "Alex Dev",
-  role: "Full-Stack Engineer & Open Source Enthusiast",
-  bio: "I design and build performant web applications, craft clean user interfaces, and write technical guides.",
-  about: "Welcome to my corner of the web! I specialize in React, Next.js, TypeScript, and modern cloud architectures. When I am not building web apps, I write in-depth articles breaking down software concepts and exploring emerging tech.",
-  location: "Earth 🌍",
+  name: "Alex",
+  surname: "Dev",
+  role: "Creative Engineer & Full-Stack Developer",
+  tagline: "Building digital products with high craftsmanship, motion, and architectural precision.",
+  bio: "Specializing in Next.js, TypeScript, scalable backends, and editorial web experiences. Partnering with forward-thinking teams, startups, and studios.",
+  about: "Bridging the gap between robust software engineering and editorial design. Every project is built with clean architecture, zero bloat, and obsession over details.",
+  location: "Remote / Global",
+  status: "Available for new projects",
   socials: {
     github: "https://github.com",
     linkedin: "https://linkedin.com",
@@ -33,16 +38,16 @@ export const profile: ProfileData = {
   },
   skills: [
     {
-      category: "Frontend",
-      items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5/CSS3", "State Management"],
+      category: "01 // Frontend Engineering",
+      items: ["Next.js (App Router)", "React 19", "TypeScript", "Tailwind CSS", "Motion & Canvas", "Design Systems"],
     },
     {
-      category: "Backend & DBs",
-      items: ["Node.js", "Express", "REST APIs", "PostgreSQL", "MongoDB", "Prisma"],
+      category: "02 // Systems & Architecture",
+      items: ["Node.js / Bun", "PostgreSQL", "Prisma / Drizzle", "REST & GraphQL", "Microservices", "Redis Caching"],
     },
     {
-      category: "DevOps & Tools",
-      items: ["Git & GitHub", "GitHub Actions", "Docker", "Vercel", "Linux", "VS Code"],
+      category: "03 // Craft & Infrastructure",
+      items: ["Static Exports", "GitHub Actions CI/CD", "Docker", "Vercel / Cloudflare", "Performance Audit", "SEO & OpenGraph"],
     },
   ],
 };

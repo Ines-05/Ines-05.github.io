@@ -1,6 +1,8 @@
 export interface Project {
-  id: string;
+  number: string;
   title: string;
+  category: string;
+  year: string;
   description: string;
   tags: string[];
   githubUrl?: string;
@@ -10,38 +12,47 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: "dev-dashboard",
+    number: "01",
     title: "DevPulse Analytics",
-    description: "Real-time metrics and productivity monitoring dashboard for developer teams with automated alerts.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Recharts"],
+    category: "Real-time Metrics & Observability",
+    year: "2026",
+    description: "High-throughput developer analytics engine with sub-second querying, telemetry pipelines, and custom dashboards.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "ClickHouse"],
     githubUrl: "https://github.com",
     liveUrl: "https://example.com",
     featured: true,
   },
   {
-    id: "markdown-docs-engine",
+    number: "02",
     title: "DocuCraft Engine",
-    description: "Fast documentation engine rendering Markdown and MDX with instant client search and syntax highlighting.",
-    tags: ["React", "TypeScript", "Markdown", "Tailwind CSS"],
+    category: "Technical Documentation System",
+    year: "2025",
+    description: "Ultra-fast technical docs platform rendering multi-branch Markdown with instantaneous client-side search.",
+    tags: ["React", "TypeScript", "Markdown", "Algolia"],
     githubUrl: "https://github.com",
     liveUrl: "https://example.com",
     featured: true,
   },
   {
-    id: "task-flow-app",
-    title: "FlowTask Kanban",
-    description: "Intuitive drag-and-drop workflow and project management tool with offline persistence and keyboard navigation.",
-    tags: ["Next.js", "React", "TypeScript", "WebSockets"],
+    number: "03",
+    title: "FlowTask Studio",
+    category: "Workflow & Project Canvas",
+    year: "2025",
+    description: "Spatial task management canvas built for asynchronous design and engineering teams with offline replication.",
+    tags: ["Next.js", "WebSockets", "CRDTs", "Tailwind CSS"],
     githubUrl: "https://github.com",
     liveUrl: "https://example.com",
     featured: true,
   },
   {
-    id: "api-toolkit",
-    title: "APILight Toolkit",
-    description: "Minimalist, zero-config API mock server and testing suite for rapid prototyping.",
-    tags: ["Node.js", "TypeScript", "REST"],
+    number: "04",
+    title: "Krypton Design System",
+    category: "Component Library & Tokens",
+    year: "2024",
+    description: "Accessible, token-driven component architecture with strict TypeScript definitions and automated visual regression testing.",
+    tags: ["Design System", "Storybook", "TypeScript"],
     githubUrl: "https://github.com",
-    featured: false,
+    liveUrl: "https://example.com",
+    featured: true,
   },
 ];
