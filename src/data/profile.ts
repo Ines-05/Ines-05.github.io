@@ -16,8 +16,15 @@ export interface ProfileData {
   name: string;
   surname: string;
   role: string;
-  tagline: string;
   bio: string;
+  /** Shown in the About/Focus section — keep distinct from `bio` to avoid repeating the hero. */
+  aboutIntro: string;
+  /**
+   * Path to a photo in /public (e.g. "/portrait.jpg"), or undefined to show
+   * the monogram placeholder in the hero. Replace with your own photo file.
+   */
+  photoUrl?: string;
+  photoAlt: string;
   statementText: string[];
   statementAccentWord: string;
   statementItalicWords: string[];
@@ -32,9 +39,11 @@ export const profile: ProfileData = {
   name: "Ines",
   surname: "Tchekpo",
   role: "AI Developer",
-  tagline:
-    "I explore artificial intelligence at every layer — research, engineering, and the people on the other end of it — with a focus on healthcare and on building systems worth trusting.",
-  bio: "I'm an AI developer who moves across the stack: data, models, evaluation, and the interfaces people actually use to make decisions. I care most about two questions — does this help someone, and can we explain why it did what it did. Healthcare is where I test that the hardest.",
+  bio: "I'm an AI developer who explores the stack end to end — data, models, evaluation, and the interfaces people actually use to decide. I care about two questions: does this help someone, and can we explain why it did what it did — healthcare is where I test that hardest.",
+  aboutIntro:
+    "Most of my work sits where a model's output meets a person's decision. These are the three places I spend that attention.",
+  photoUrl: undefined,
+  photoAlt: "Portrait of Ines Tchekpo",
   statementText: [
     "I'm", "Ines.", "I", "build", "artificial", "intelligence", "that",
     "earns", "trust", "before", "it", "earns", "adoption,", "in", "clinics,",

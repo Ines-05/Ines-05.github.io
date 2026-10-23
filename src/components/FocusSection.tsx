@@ -13,7 +13,7 @@ export function FocusSection() {
             AI, applied with care.
           </h2>
           <p className="mt-6 text-[var(--color-muted)] text-sm sm:text-base leading-relaxed max-w-md">
-            {profile.bio}
+            {profile.aboutIntro}
           </p>
           <p className="mt-6 eyebrow text-[var(--color-label)]">
             {profile.status}

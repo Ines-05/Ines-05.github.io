@@ -108,6 +108,24 @@ body {
   }
 }
 
+/* Hero Portrait Reveal — follows the name's kinetic reveal */
+.photo-reveal {
+  transform: translateY(10%) scale(1.08);
+  opacity: 0;
+  animation: photoReveal 1s var(--ease-out) forwards;
+}
+
+@keyframes photoReveal {
+  0% {
+    transform: translateY(10%) scale(1.08);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%) scale(1);
+    opacity: 1;
+  }
+}
+
 /* Infinite Marquee Band */
 @keyframes marqueeScroll {
   0% {
