@@ -28,13 +28,7 @@ export function HeroSection() {
   const lastName = profile.surname.split("");
 
   return (
-    <section className="relative min-h-[88vh] flex flex-col justify-between pt-8 pb-12 px-4 sm:px-8 max-w-7xl mx-auto w-full overflow-hidden">
-      {/* Clean Eyebrow Meta (no location tag) */}
-      <div className="flex items-center justify-between eyebrow hairline-b pb-4">
-        <span>(Portfolio / ©2026)</span>
-        <span className="text-[var(--color-muted)]">{profile.role}</span>
-      </div>
-
+    <section className="relative min-h-[85vh] flex flex-col justify-between pt-12 pb-12 px-4 sm:px-8 max-w-7xl mx-auto w-full overflow-hidden">
       {/* Main Display Heading with Horizontal Crossover Parallax */}
       <div className="py-12 sm:py-24 my-auto relative">
         <h1 className="text-[clamp(42px,8.5vw,112px)] font-extrabold tracking-[-0.035em] uppercase leading-[0.92] select-none text-[var(--color-text)]">
@@ -84,7 +78,7 @@ export function HeroSection() {
         </p>
       </div>
 
-      {/* Hero Bottom Row (Scroll, gently removed) */}
+      {/* Hero Bottom Row */}
       <div className="hairline-t pt-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
         <p className="text-[var(--color-muted)] text-sm sm:text-base max-w-lg leading-relaxed">
           {profile.bio}

@@ -32,9 +32,6 @@ export function Navbar() {
           <Link href="/articles" className="hover:text-white transition-colors">
             Articles
           </Link>
-          <Link href="/#stack" className="hover:text-white transition-colors">
-            Stack
-          </Link>
           <a
             href={profile.socials.email}
             className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)] transition-all duration-300 text-[11px]"
@@ -71,14 +68,6 @@ export function Navbar() {
             className="text-base text-[var(--color-text)] hover:text-[var(--color-accent)] flex items-center justify-between"
           >
             <span>02 // Articles &amp; Writing</span>
-            <span>→</span>
-          </Link>
-          <Link
-            href="/#stack"
-            onClick={() => setIsOpen(false)}
-            className="text-base text-[var(--color-text)] hover:text-[var(--color-accent)] flex items-center justify-between"
-          >
-            <span>03 // Tech Stack</span>
             <span>→</span>
           </Link>
           <a

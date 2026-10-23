@@ -6,7 +6,6 @@ import { HeroSection } from "@/components/HeroSection";
 import { Marquee } from "@/components/Marquee";
 import { SelectedWork } from "@/components/SelectedWork";
 import { StatementSection } from "@/components/StatementSection";
-import { TechStackSection } from "@/components/TechStackSection";
 
 export default async function HomePage() {
   const articles = await getAllArticles();
@@ -26,10 +25,7 @@ export default async function HomePage() {
       {/* 4. Statement Section (Pinned Scroll-Linked Word Illumination) */}
       <StatementSection />
 
-      {/* 5. Modern Interactive Tech Stack Ledger */}
-      <TechStackSection />
-
-      {/* 6. Articles & Writing Archive */}
+      {/* 5. Articles & Writing Archive */}
       <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 eyebrow hairline-b pb-6 mb-12">
           <div>
