@@ -2,45 +2,78 @@
  * =======================================================================
  * HOW TO ADD YOUR OWN PROJECTS:
  * =======================================================================
- * Simply edit or duplicate the objects inside the `projects` array below.
- * Each project will automatically appear in your portfolio's Selected Work
- * section, complete with interactive preview dock and direct links.
+ * Simply edit or duplicate the objects in the `projects` array below.
+ * Each project will automatically appear in your portfolio's interactive
+ * 3D Stacked Card Deck. When visitors click or swipe, the active card
+ * pops forward with full details and direct links.
  * =======================================================================
  */
 
 export interface Project {
-  number: string;        // e.g. "01", "02", "03"
-  title: string;         // Name of your project
-  category: string;      // e.g. "Web Application", "Mobile App", "Open Source"
-  year: string;          // e.g. "2026"
-  badge?: string;        // Optional status, e.g. "(Live Demo)", "(In Development)"
-  description: string;   // 1-2 sentences describing what you built
-  tags: string[];        // Array of technologies, e.g. ["Next.js", "TypeScript", "Tailwind"]
-  githubUrl?: string;    // Optional: link to your GitHub repo (or leave undefined)
-  liveUrl?: string;      // Optional: link to your live deployed site
+  number: string;        // e.g. "01", "02", "03", "04"
+  title: string;         // Project Title
+  category: string;      // Category or type (e.g. "Full-Stack App", "Mobile App", "Shopify Store")
+  year: string;          // Year built (e.g. "2026")
+  badge?: string;        // Status badge (e.g. "(Live Demo)", "(Open Source)")
+  description: string;   // 1-2 sentence description of what you built
+  tags: string[];        // Tech stack tags (e.g. ["Next.js", "TypeScript", "Tailwind"])
+  accentColor: string;   // Hex color for card accent (e.g. "#7fa8ff")
+  highlight: string;     // Key metric or achievement (e.g. "120k queries/sec")
+  githubUrl?: string;    // GitHub repository link
+  liveUrl?: string;      // Live deployed URL
 }
 
 export const projects: Project[] = [
   {
     number: "01",
-    title: "My Featured Project",
+    title: "DevPulse Analytics",
     category: "Full-Stack Web Application",
     year: "2026",
     badge: "(Live Production)",
-    description: "Replace this with your project description. Explain what problem it solves, what you engineered, and the results.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
-    githubUrl: "https://github.com/your-username/your-repo",
-    liveUrl: "https://your-live-demo.com",
+    description: "High-throughput developer telemetry and observability engine with real-time streaming dashboards and automated anomaly alerts.",
+    tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "ClickHouse"],
+    accentColor: "#7fa8ff",
+    highlight: "120k events/sec • Sub-second queries",
+    githubUrl: "https://github.com",
+    liveUrl: "https://example.com",
   },
   {
     number: "02",
-    title: "Second Project Showcase",
-    category: "API & Backend Platform",
+    title: "DocuCraft Engine",
+    category: "Technical Documentation Platform",
     year: "2025",
     badge: "(Open Source)",
-    description: "Describe your second project here. Highlight key technical achievements, performance benchmarks, or design decisions.",
-    tags: ["React", "Node.js", "Docker", "REST API"],
-    githubUrl: "https://github.com/your-username/your-second-repo",
-    liveUrl: "https://your-second-project.com",
+    description: "Lightning-fast documentation platform rendering multi-branch Markdown with instantaneous client-side full-text search.",
+    tags: ["React 19", "Markdown", "WebAssembly", "Tailwind CSS"],
+    accentColor: "#6fdc8c",
+    highlight: "< 14ms instant query index",
+    githubUrl: "https://github.com",
+    liveUrl: "https://example.com",
+  },
+  {
+    number: "03",
+    title: "FlowTask Studio",
+    category: "Spatial Workspace & Canvas",
+    year: "2025",
+    badge: "(Live Beta)",
+    description: "Infinite spatial task management canvas for engineering teams with CRDT-based real-time multiplayer synchronization.",
+    tags: ["Next.js", "WebSockets", "CRDTs", "Motion"],
+    accentColor: "#ff9f43",
+    highlight: "60fps canvas sync • Offline replication",
+    githubUrl: "https://github.com",
+    liveUrl: "https://example.com",
+  },
+  {
+    number: "04",
+    title: "Krypton Design System",
+    category: "Component Architecture",
+    year: "2024",
+    badge: "(v2.4 Release)",
+    description: "Accessible, token-driven component architecture with strict TypeScript definitions and automated visual regression testing.",
+    tags: ["Design System", "Storybook", "TypeScript", "Tokens"],
+    accentColor: "#c4a760",
+    highlight: "48 accessible components • Zero runtime overhead",
+    githubUrl: "https://github.com",
+    liveUrl: "https://example.com",
   },
 ];
