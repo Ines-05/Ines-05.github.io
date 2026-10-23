@@ -39,12 +39,15 @@ export function StatementSection() {
           (Statement // Philosophy)
         </span>
 
-        <p className="text-[clamp(32px,5.2vw,80px)] font-bold tracking-[-0.025em] leading-[1.08] flex flex-wrap gap-x-[0.28em] gap-y-[0.1em] max-w-6xl select-none">
+        <p className="font-serif text-[clamp(32px,5.2vw,78px)] font-semibold tracking-[-0.015em] leading-[1.1] flex flex-wrap gap-x-[0.28em] gap-y-[0.1em] max-w-6xl select-none">
           {words.map((word, i) => {
             // Calculate threshold for each word to illuminate
             const threshold = i / totalWords;
             const isLit = scrollProgress >= threshold;
             const isAccent = word.toLowerCase() === profile.statementAccentWord.toLowerCase();
+            const isItalic = profile.statementItalicWords.some(
+              (w) => w.toLowerCase() === word.toLowerCase()
+            );
 
             return (
               <span
@@ -55,8 +58,8 @@ export function StatementSection() {
                     ? isAccent
                       ? "var(--color-accent)"
                       : "var(--color-text)"
-                    : "rgba(143, 138, 130, 0.25)",
-                  fontStyle: word.includes("move") || word.includes("respond") ? "italic" : "normal",
+                    : "rgba(24, 26, 22, 0.18)",
+                  fontStyle: isItalic ? "italic" : "normal",
                 }}
               >
                 {word}
@@ -66,7 +69,7 @@ export function StatementSection() {
         </p>
 
         {/* Progress Bar under the statement */}
-        <div className="mt-12 w-48 h-[2px] bg-zinc-800 rounded-full overflow-hidden">
+        <div className="mt-12 w-48 h-[2px] bg-[var(--color-hairline)] rounded-full overflow-hidden">
           <div
             className="h-full bg-[var(--color-accent)] transition-all duration-75"
             style={{ width: `${scrollProgress * 100}%` }}

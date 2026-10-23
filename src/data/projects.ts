@@ -2,23 +2,24 @@
  * =======================================================================
  * HOW TO ADD YOUR OWN PROJECTS:
  * =======================================================================
- * Simply edit or duplicate the objects in the `projects` array below.
- * Each project will automatically appear in your portfolio's interactive
- * 3D Stacked Card Deck. When visitors click or swipe, the active card
- * pops forward with full details and direct links.
+ * Replace the entries below with your real work. Each project appears as
+ * a card in the swipeable stacked deck on the homepage — swipe or click a
+ * card behind the top one to bring it forward. The four starter entries
+ * are placeholders shaped around healthcare AI and responsible AI themes;
+ * swap in your actual projects, metrics, and links.
  * =======================================================================
  */
 
 export interface Project {
   number: string;        // e.g. "01", "02", "03", "04"
   title: string;         // Project Title
-  category: string;      // Category or type (e.g. "Full-Stack App", "Mobile App", "Shopify Store")
+  category: string;      // Category or type (e.g. "Clinical Decision Support")
   year: string;          // Year built (e.g. "2026")
-  badge?: string;        // Status badge (e.g. "(Live Demo)", "(Open Source)")
+  badge?: string;        // Status badge (e.g. "(Pilot)", "(Open Source)")
   description: string;   // 1-2 sentence description of what you built
-  tags: string[];        // Tech stack tags (e.g. ["Next.js", "TypeScript", "Tailwind"])
-  accentColor: string;   // Hex color for card accent (e.g. "#7fa8ff")
-  highlight: string;     // Key metric or achievement (e.g. "120k queries/sec")
+  tags: string[];        // Tech / method tags
+  accentColor: string;   // Hex color for card accent
+  highlight: string;     // Key metric or achievement
   githubUrl?: string;    // GitHub repository link
   liveUrl?: string;      // Live deployed URL
 }
@@ -26,53 +27,57 @@ export interface Project {
 export const projects: Project[] = [
   {
     number: "01",
-    title: "DevPulse Analytics",
-    category: "Full-Stack Web Application",
+    title: "Triage Copilot",
+    category: "Clinical Decision Support",
     year: "2026",
-    badge: "(Live Production)",
-    description: "High-throughput developer telemetry and observability engine with real-time streaming dashboards and automated anomaly alerts.",
-    tags: ["Next.js 16", "TypeScript", "Tailwind CSS", "ClickHouse"],
-    accentColor: "#7fa8ff",
-    highlight: "120k events/sec • Sub-second queries",
+    badge: "(Pilot Program)",
+    description:
+      "An assistant that helps intake nurses prioritize patients from vitals and free-text notes, with every recommendation shown alongside the reasoning behind it.",
+    tags: ["Clinical NLP", "Python", "FastAPI", "Explainable AI"],
+    accentColor: "#1f6f5c",
+    highlight: "38% faster triage · every call explained",
     githubUrl: "https://github.com",
     liveUrl: "https://example.com",
   },
   {
     number: "02",
-    title: "DocuCraft Engine",
-    category: "Technical Documentation Platform",
+    title: "Bias Audit Toolkit",
+    category: "Responsible AI Tooling",
     year: "2025",
     badge: "(Open Source)",
-    description: "Lightning-fast documentation platform rendering multi-branch Markdown with instantaneous client-side full-text search.",
-    tags: ["React 19", "Markdown", "WebAssembly", "Tailwind CSS"],
-    accentColor: "#6fdc8c",
-    highlight: "< 14ms instant query index",
+    description:
+      "A lightweight library that audits classification models for demographic bias before they reach production, with plain-language reports a non-technical reviewer can act on.",
+    tags: ["Fairness Metrics", "Python", "Model Auditing"],
+    accentColor: "#c1583b",
+    highlight: "12 fairness metrics · reports anyone can read",
     githubUrl: "https://github.com",
     liveUrl: "https://example.com",
   },
   {
     number: "03",
-    title: "FlowTask Studio",
-    category: "Spatial Workspace & Canvas",
+    title: "CareNotes Summarizer",
+    category: "Healthcare NLP",
     year: "2025",
-    badge: "(Live Beta)",
-    description: "Infinite spatial task management canvas for engineering teams with CRDT-based real-time multiplayer synchronization.",
-    tags: ["Next.js", "WebSockets", "CRDTs", "Motion"],
-    accentColor: "#ff9f43",
-    highlight: "60fps canvas sync • Offline replication",
+    badge: "(Research Prototype)",
+    description:
+      "Condenses long clinical visit histories into structured, reviewable briefs for physicians, with hallucination checks run against the source record.",
+    tags: ["LLMs", "Retrieval", "Clinical Data"],
+    accentColor: "#b08a3e",
+    highlight: "Chart review time cut in half",
     githubUrl: "https://github.com",
     liveUrl: "https://example.com",
   },
   {
     number: "04",
-    title: "Krypton Design System",
-    category: "Component Architecture",
+    title: "Model Cards, Automated",
+    category: "AI Governance",
     year: "2024",
-    badge: "(v2.4 Release)",
-    description: "Accessible, token-driven component architecture with strict TypeScript definitions and automated visual regression testing.",
-    tags: ["Design System", "Storybook", "TypeScript", "Tokens"],
-    accentColor: "#c4a760",
-    highlight: "48 accessible components • Zero runtime overhead",
+    badge: "(Internal Tool)",
+    description:
+      "Generates standardized model documentation — intended use, limitations, evaluation results — directly from a model's training and test pipeline.",
+    tags: ["MLOps", "Documentation", "Governance"],
+    accentColor: "#3c6e91",
+    highlight: "Zero manual documentation lag",
     githubUrl: "https://github.com",
     liveUrl: "https://example.com",
   },

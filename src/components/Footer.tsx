@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/data/profile";
 
 export function Footer() {
@@ -20,7 +19,7 @@ export function Footer() {
         {/* Giant Kinetic Link */}
         <a
           href={profile.socials.email}
-          className="group block text-[clamp(44px,9.5vw,130px)] font-extrabold tracking-[-0.04em] uppercase leading-[0.9] text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors duration-300 py-4"
+          className="group block font-serif text-[clamp(44px,9.5vw,124px)] font-semibold tracking-[-0.02em] leading-[0.95] text-[var(--color-text)] hover:text-[var(--color-accent)] transition-colors duration-300 py-4"
         >
           <span className="flex items-center gap-4 sm:gap-8 flex-wrap">
             <span>Let&apos;s talk</span>
@@ -44,7 +43,7 @@ export function Footer() {
               href={profile.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-muted)] hover:text-white transition-colors"
+              className="text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
             >
               GitHub
             </a>
@@ -52,7 +51,7 @@ export function Footer() {
               href={profile.socials.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-muted)] hover:text-white transition-colors"
+              className="text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
             >
               LinkedIn
             </a>
@@ -61,7 +60,7 @@ export function Footer() {
                 href={profile.socials.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--color-muted)] hover:text-white transition-colors"
+                className="text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
               >
                 Twitter / X
               </a>

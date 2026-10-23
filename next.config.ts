@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   },
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   trailingSlash: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.css": {

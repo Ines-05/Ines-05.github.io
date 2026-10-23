@@ -24,7 +24,7 @@ export function PageTransition() {
       {[0, 1, 2, 3, 4].map((barIndex) => (
         <div
           key={barIndex}
-          className="flex-1 h-full bg-[#161514] -mr-px"
+          className="flex-1 h-full bg-[var(--color-text)] -mr-px"
           style={{
             transform: active ? "translateY(0%)" : "translateY(-101%)",
             transition: "transform 0.65s cubic-bezier(0.76, 0, 0.24, 1)",

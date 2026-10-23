@@ -1,21 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --color-bg: #111010;
-  --color-surface: #1a1918;
-  --color-surface-hover: #22201e;
-  --color-text: #edeae4;
-  --color-muted: #b9b4ac;
-  --color-subtle: #a8a39b;
-  --color-label: #8f8a82;
-  --color-hairline: rgba(237, 234, 228, 0.12);
-  --color-hairline-strong: rgba(237, 234, 228, 0.25);
-  --color-accent: #7fa8ff;
-  --color-accent-soft: rgba(127, 168, 255, 0.12);
-  --color-on-accent: #111010;
+  /* Warm, bright paper tone — bright without being stark white */
+  --color-bg: #f6f2e8;
+  --color-surface: #fdfbf5;
+  --color-surface-hover: #efe9d9;
+  --color-text: #181a16;
+  --color-muted: #5c5a4d;
+  --color-subtle: #837f6e;
+  --color-label: #6b6858;
+  --color-hairline: rgba(24, 26, 22, 0.12);
+  --color-hairline-strong: rgba(24, 26, 22, 0.28);
+  --color-accent: #1f6f5c;
+  --color-accent-soft: rgba(31, 111, 92, 0.1);
+  --color-on-accent: #f6f2e8;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --spacing-gutter: clamp(20px, 4vw, 56px);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 /* Lenis smooth scroll */
@@ -43,7 +50,7 @@ html.lenis, html.lenis body {
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -71,7 +78,7 @@ body {
 
 /* Eyebrow Label Style */
 .eyebrow {
-  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -148,7 +155,7 @@ body {
 
 /* Markdown Article Prose */
 .prose {
-  color: #cfcac2;
+  color: var(--color-muted);
   line-height: 1.85;
   font-size: 1.125rem;
 }
@@ -185,7 +192,7 @@ body {
 }
 
 .prose pre {
-  background-color: var(--color-surface);
+  background-color: var(--color-text);
   border: 1px solid var(--color-hairline);
   border-radius: 6px;
   padding: 1.25rem;
@@ -196,12 +203,12 @@ body {
 }
 
 .prose code {
-  background-color: rgba(237, 234, 228, 0.08);
+  background-color: rgba(24, 26, 22, 0.06);
   color: var(--color-accent);
   padding: 0.2rem 0.4rem;
   border-radius: 4px;
   font-size: 0.875em;
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-mono), monospace;
 }
 
 .prose pre code {

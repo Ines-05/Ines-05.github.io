@@ -2,8 +2,8 @@ import { getAllArticles } from "@/lib/articles";
 import { ArticleCard } from "@/components/ArticleCard";
 
 export const metadata = {
-  title: "Articles & Editorial | Technical Archive",
-  description: "In-depth explorations on architecture, Next.js, systems, and frontend engineering.",
+  title: "Articles & Writing | Ines Tchekpo",
+  description: "Notes on AI engineering, healthcare AI, and responsible AI practice.",
 };
 
 export default async function ArticlesPage() {
@@ -14,13 +14,13 @@ export default async function ArticlesPage() {
       {/* Editorial Header */}
       <div className="space-y-4 hairline-b pb-8">
         <div className="eyebrow text-[var(--color-accent)] font-semibold">
-          <span>● Archive // Engineering Notes</span>
+          <span>● Archive // Notes</span>
         </div>
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[var(--color-text)] uppercase">
+        <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight text-[var(--color-text)]">
           Articles &amp; Writing
         </h1>
         <p className="text-[var(--color-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
-          Technical breakdowns, system architecture explorations, performance case studies, and modern frontend workflows.
+          Notes on building AI systems, evaluating them honestly, and what healthcare AI asks of both.
         </p>
       </div>
 

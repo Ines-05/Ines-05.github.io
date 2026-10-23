@@ -29,9 +29,13 @@ export function HeroSection() {
 
   return (
     <section className="relative min-h-[85vh] flex flex-col justify-between pt-12 pb-12 px-4 sm:px-8 max-w-7xl mx-auto w-full overflow-hidden">
+      <span className="eyebrow text-[var(--color-accent)] font-semibold">
+        ● {profile.role} — Healthcare &amp; Responsible AI
+      </span>
+
       {/* Main Display Heading with Horizontal Crossover Parallax */}
-      <div className="py-12 sm:py-24 my-auto relative">
-        <h1 className="text-[clamp(42px,8.5vw,112px)] font-extrabold tracking-[-0.035em] uppercase leading-[0.92] select-none text-[var(--color-text)]">
+      <div className="py-10 sm:py-20 my-auto relative">
+        <h1 className="font-serif text-[clamp(42px,8.5vw,116px)] font-semibold tracking-[-0.02em] leading-[0.95] select-none text-[var(--color-text)]">
           {/* First Name: translates RIGHT on scroll */}
           <div
             className="will-change-transform transition-transform duration-75 ease-out"
@@ -54,12 +58,12 @@ export function HeroSection() {
 
           {/* Last Name: translates LEFT in opposite direction on scroll, crossing over */}
           <div
-            className="will-change-transform transition-transform duration-75 ease-out mt-1"
+            className="will-change-transform transition-transform duration-75 ease-out mt-1 italic"
             style={{
               transform: `translate3d(-${scrollOffset}px, 0, 0)`,
             }}
           >
-            <span className="inline-block text-[var(--color-label)] hover:text-[var(--color-text)] transition-colors">
+            <span className="inline-block text-[var(--color-subtle)] hover:text-[var(--color-text)] transition-colors">
               {lastName.map((char, i) => (
                 <span
                   key={`ln-${i}`}

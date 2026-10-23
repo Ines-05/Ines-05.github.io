@@ -5,11 +5,11 @@ export interface SocialLinks {
   email: string;
 }
 
-export interface ServiceTile {
+export interface FocusArea {
   number: string;
   title: string;
   description: string;
-  tags: string[];
+  signal: string;
 }
 
 export interface ProfileData {
@@ -20,75 +20,68 @@ export interface ProfileData {
   bio: string;
   statementText: string[];
   statementAccentWord: string;
+  statementItalicWords: string[];
   location: string;
   status: string;
   socials: SocialLinks;
-  services: ServiceTile[];
-  skills: {
-    category: string;
-    items: string[];
-  }[];
+  focusAreas: FocusArea[];
+  focusKeywords: string[];
 }
 
 export const profile: ProfileData = {
-  name: "Alex",
-  surname: "Dev",
-  role: "Creative Engineer & Full-Stack Developer",
-  tagline: "Building digital products with high craftsmanship, motion, and architectural precision.",
-  bio: "I design and build websites, systems, and web applications with a lot of movement and architectural rigor in them. Fast, responsive, and crafted to feel extraordinary to use.",
+  name: "Ines",
+  surname: "Tchekpo",
+  role: "AI Developer",
+  tagline:
+    "I explore artificial intelligence at every layer — research, engineering, and the people on the other end of it — with a focus on healthcare and on building systems worth trusting.",
+  bio: "I'm an AI developer who moves across the stack: data, models, evaluation, and the interfaces people actually use to make decisions. I care most about two questions — does this help someone, and can we explain why it did what it did. Healthcare is where I test that the hardest.",
   statementText: [
-    "I'm", "Alex.", "I", "design", "and", "engineer", "web", "applications",
-    "that", "move,", "respond", "and", "feel", "extraordinary", "to", "use.",
-    "Conceived", "with", "architectural", "clarity,", "built", "in", "code,",
-    "shipped", "with", "precision."
+    "I'm", "Ines.", "I", "build", "artificial", "intelligence", "that",
+    "earns", "trust", "before", "it", "earns", "adoption,", "in", "clinics,",
+    "in", "data,", "in", "decisions", "that", "touch", "real", "lives.",
+    "Explored", "deeply,", "engineered", "carefully,", "and", "shipped",
+    "responsibly.",
   ],
-  statementAccentWord: "precision.",
-  location: "Remote / Worldwide",
-  status: "Available for Q1 / New projects",
+  statementAccentWord: "responsibly.",
+  statementItalicWords: ["trust", "lives."],
+  location: "Based in Benin — open to remote",
+  status: "Open to healthcare & responsible-AI collaborations",
   socials: {
     github: "https://github.com",
     linkedin: "https://linkedin.com",
     twitter: "https://x.com",
-    email: "mailto:hello@example.com",
+    email: "mailto:hello@inestchekpo.dev",
   },
-  services: [
+  focusAreas: [
     {
       number: "01",
-      title: "Websites & Platforms",
-      description: "Editorial portfolios, marketing platforms, and web applications designed with motion and performance baked in.",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+      title: "Healthcare AI",
+      description:
+        "Diagnostics support, triage assistance, and clinical NLP — built to assist clinical judgment, never to replace it.",
+      signal: "Patients & clinicians as end users",
     },
     {
       number: "02",
-      title: "Full-Stack Architecture",
-      description: "Robust backends, scalable REST/GraphQL APIs, relational database schemas, and microservice infrastructure.",
-      tags: ["Node.js", "PostgreSQL", "Prisma / Redis"],
+      title: "Responsible & Ethical AI",
+      description:
+        "Bias auditing, explainability, and guardrails designed in from the first line of code, not bolted on after launch.",
+      signal: "Fairness and accountability by default",
     },
     {
       number: "03",
-      title: "Motion & Interactions",
-      description: "Fluid micro-interactions, inertia scrolling, SVG kinetics, and smooth 60fps canvas animations.",
-      tags: ["Lenis", "GSAP / Motion", "Canvas"],
-    },
-    {
-      number: "04",
-      title: "Systems & Audits",
-      description: "Design system tokens, web performance optimization, automated CI/CD pipelines, and SEO audits.",
-      tags: ["Design Tokens", "CI/CD", "Auditing"],
+      title: "Applied ML Systems",
+      description:
+        "The unglamorous engineering — data pipelines, evaluation, serving — that decides whether an AI system is reliable in production.",
+      signal: "From notebook to real-world deployment",
     },
   ],
-  skills: [
-    {
-      category: "01 // Frontend Engineering",
-      items: ["Next.js 16 (App Router)", "React 19", "TypeScript", "Tailwind CSS", "Motion & Canvas", "Design Systems"],
-    },
-    {
-      category: "02 // Systems & Architecture",
-      items: ["Node.js / Bun", "PostgreSQL", "Prisma / Drizzle", "REST & GraphQL", "Microservices", "Redis Caching"],
-    },
-    {
-      category: "03 // Craft & Infrastructure",
-      items: ["Static Exports", "GitHub Actions CI/CD", "Docker", "Vercel / Cloudflare", "Performance Audit", "SEO & OpenGraph"],
-    },
+  focusKeywords: [
+    "Healthcare AI",
+    "Responsible AI",
+    "Clinical NLP",
+    "Model Evaluation",
+    "Applied ML",
+    "AI Governance",
+    "Human-Centered Design",
   ],
 };

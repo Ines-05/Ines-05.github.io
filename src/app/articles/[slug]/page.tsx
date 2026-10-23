@@ -23,7 +23,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${article.title} | Technical Archive`,
+    title: `${article.title} | Ines Tchekpo`,
     description: article.excerpt,
   };
 }
@@ -46,7 +46,7 @@ export default async function ArticlePage({
       <div>
         <Link
           href="/articles"
-          className="inline-flex items-center gap-2 eyebrow text-[var(--color-muted)] hover:text-white transition-colors group"
+          className="inline-flex items-center gap-2 eyebrow text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors group"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
           <span>Return to archive</span>
@@ -55,7 +55,7 @@ export default async function ArticlePage({
 
       {/* Article Header */}
       <header className="space-y-6 hairline-b pb-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 eyebrow hairline-b pb-4 text-zinc-500">
+        <div className="flex flex-wrap items-center justify-between gap-4 eyebrow hairline-b pb-4 text-[var(--color-subtle)]">
           <div className="flex items-center gap-2">
             <span className="text-[var(--color-accent)] font-semibold">● ARTICLE</span>
             <span>/</span>
@@ -64,12 +64,12 @@ export default async function ArticlePage({
           {article.readTime && <span>{article.readTime}</span>}
         </div>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[var(--color-text)] leading-tight">
+        <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[var(--color-text)] leading-tight">
           {article.title}
         </h1>
 
         {article.excerpt && (
-          <p className="text-zinc-300 text-lg sm:text-xl leading-relaxed italic border-l-2 border-[var(--color-accent)] pl-4">
+          <p className="text-[var(--color-muted)] text-lg sm:text-xl leading-relaxed italic border-l-2 border-[var(--color-accent)] pl-4">
             {article.excerpt}
           </p>
         )}
@@ -79,7 +79,7 @@ export default async function ArticlePage({
             {article.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-surface)] text-zinc-300"
+                className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-surface)] text-[var(--color-muted)]"
               >
                 #{tag}
               </span>
@@ -98,7 +98,7 @@ export default async function ArticlePage({
       <div className="hairline-t pt-10 mt-16 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 eyebrow">
         <Link
           href="/articles"
-          className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"
+          className="inline-flex items-center gap-1.5 text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to all articles</span>

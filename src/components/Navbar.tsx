@@ -26,10 +26,10 @@ export function Navbar() {
 
         {/* Clean Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 eyebrow">
-          <Link href="/#work" className="hover:text-white transition-colors">
+          <Link href="/#work" className="hover:text-[var(--color-text)] transition-colors">
             Work
           </Link>
-          <Link href="/articles" className="hover:text-white transition-colors">
+          <Link href="/articles" className="hover:text-[var(--color-text)] transition-colors">
             Articles
           </Link>
           <a
@@ -44,7 +44,7 @@ export function Navbar() {
         {/* Mobile menu toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 rounded border border-[var(--color-hairline)] text-zinc-300 hover:text-white"
+          className="md:hidden p-2 rounded border border-[var(--color-hairline)] text-[var(--color-muted)] hover:text-[var(--color-text)]"
           aria-label="Toggle navigation"
         >
           {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
