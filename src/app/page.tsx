@@ -5,9 +5,8 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { HeroSection } from "@/components/HeroSection";
 import { Marquee } from "@/components/Marquee";
 import { SelectedWork } from "@/components/SelectedWork";
-import { UpCloseSection } from "@/components/UpCloseSection";
 import { StatementSection } from "@/components/StatementSection";
-import { ServiceTiles } from "@/components/ServiceTiles";
+import { TechStackSection } from "@/components/TechStackSection";
 
 export default async function HomePage() {
   const articles = await getAllArticles();
@@ -15,28 +14,23 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* 1. Hero Section (Kinetic Typography & Staggered Reveal) */}
+      {/* 1. Hero Section (Kinetic Typography with Name Crossover Parallax) */}
       <HeroSection />
 
       {/* 2. Infinite Continuous Marquee Band */}
       <Marquee />
 
-      {/* 3. Selected Work (Split 2-Column with Interactive Sticky Dock) */}
+      {/* 3. Selected Work (Clear & Intuitive Project Template) */}
       <SelectedWork />
 
-      {/* 4. Up Close (Horizontal Screen Detail Gallery) */}
-      <UpCloseSection />
-
-      {/* 5. Statement Section (150vh Pinned Scroll-Linked Word Illumination) */}
+      {/* 4. Statement Section (Pinned Scroll-Linked Word Illumination) */}
       <StatementSection />
 
-      {/* 6. Service Tiles (4-Column Capabilities Grid) */}
-      <div id="capabilities" className="scroll-mt-16">
-        <ServiceTiles />
-      </div>
+      {/* 5. Modern Interactive Tech Stack Ledger */}
+      <TechStackSection />
 
-      {/* 7. Articles & Writing Archive */}
-      <section className="py-20 sm:py-32 px-4 sm:px-8 max-w-7xl mx-auto w-full">
+      {/* 6. Articles & Writing Archive */}
+      <section className="py-20 sm:py-28 px-4 sm:px-8 max-w-7xl mx-auto w-full">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 eyebrow hairline-b pb-6 mb-12">
           <div>
             <span className="text-[var(--color-accent)] font-semibold mb-2 block">

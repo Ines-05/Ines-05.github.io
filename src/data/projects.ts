@@ -1,127 +1,46 @@
-export interface Project {
-  number: string;
-  title: string;
-  category: string;
-  platform: string;
-  year: string;
-  badge?: string;
-  description: string;
-  tags: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  featured: boolean;
-  accent: string;
-  metric: string;
-}
+/**
+ * =======================================================================
+ * HOW TO ADD YOUR OWN PROJECTS:
+ * =======================================================================
+ * Simply edit or duplicate the objects inside the `projects` array below.
+ * Each project will automatically appear in your portfolio's Selected Work
+ * section, complete with interactive preview dock and direct links.
+ * =======================================================================
+ */
 
-export interface UpCloseItem {
-  number: string;
-  title: string;
-  category: string;
-  tag: string;
-  previewType: "code" | "metrics" | "canvas" | "system";
-  metricValue: string;
-  metricLabel: string;
+export interface Project {
+  number: string;        // e.g. "01", "02", "03"
+  title: string;         // Name of your project
+  category: string;      // e.g. "Web Application", "Mobile App", "Open Source"
+  year: string;          // e.g. "2026"
+  badge?: string;        // Optional status, e.g. "(Live Demo)", "(In Development)"
+  description: string;   // 1-2 sentences describing what you built
+  tags: string[];        // Array of technologies, e.g. ["Next.js", "TypeScript", "Tailwind"]
+  githubUrl?: string;    // Optional: link to your GitHub repo (or leave undefined)
+  liveUrl?: string;      // Optional: link to your live deployed site
 }
 
 export const projects: Project[] = [
   {
     number: "01",
-    title: "DevPulse Analytics",
-    category: "Observability Platform",
-    platform: "Web & Telemetry Engine",
+    title: "My Featured Project",
+    category: "Full-Stack Web Application",
     year: "2026",
     badge: "(Live Production)",
-    description: "High-throughput developer telemetry and performance tracking platform with sub-second querying and streaming dashboards.",
-    tags: ["Next.js 16", "TypeScript", "ClickHouse", "Tailwind CSS"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    featured: true,
-    accent: "#7fa8ff",
-    metric: "120k ops/sec throughput",
+    description: "Replace this with your project description. Explain what problem it solves, what you engineered, and the results.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+    githubUrl: "https://github.com/your-username/your-repo",
+    liveUrl: "https://your-live-demo.com",
   },
   {
     number: "02",
-    title: "DocuCraft Engine",
-    category: "Technical Documentation",
-    platform: "Content & Markdown Engine",
+    title: "Second Project Showcase",
+    category: "API & Backend Platform",
     year: "2025",
     badge: "(Open Source)",
-    description: "Multi-branch technical documentation platform rendering Markdown and MDX with instant client-side full-text search.",
-    tags: ["React 19", "TypeScript", "Markdown", "WebAssembly"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    featured: true,
-    accent: "#6fdc8c",
-    metric: "< 14ms instant search",
-  },
-  {
-    number: "03",
-    title: "FlowTask Studio",
-    category: "Spatial Workspace",
-    platform: "Canvas & Real-Time Sync",
-    year: "2025",
-    badge: "(Live Beta)",
-    description: "Spatial task management canvas built for asynchronous engineering teams with CRDT-based offline persistence.",
-    tags: ["Next.js", "WebSockets", "CRDTs", "Motion"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    featured: true,
-    accent: "#ff9f43",
-    metric: "60fps canvas interaction",
-  },
-  {
-    number: "04",
-    title: "Krypton Design System",
-    category: "Component Architecture",
-    platform: "Design Tokens & React",
-    year: "2024",
-    badge: "(v2.4 Release)",
-    description: "Accessible, token-driven component architecture with strict TypeScript definitions and automated visual regression testing.",
-    tags: ["Design Systems", "Storybook", "TypeScript", "Tokens"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    featured: true,
-    accent: "#c4a760",
-    metric: "48 accessible components",
-  },
-];
-
-export const upCloseItems: UpCloseItem[] = [
-  {
-    number: "01",
-    title: "DevPulse Telemetry",
-    category: "Real-time Metrics",
-    tag: "Streaming",
-    previewType: "metrics",
-    metricValue: "99.98%",
-    metricLabel: "Uptime SLA",
-  },
-  {
-    number: "02",
-    title: "DocuCraft Search",
-    category: "Wasm Query Engine",
-    tag: "Indexing",
-    previewType: "code",
-    metricValue: "14ms",
-    metricLabel: "Full-text query",
-  },
-  {
-    number: "03",
-    title: "FlowTask Canvas",
-    category: "Spatial View",
-    tag: "CRDT Sync",
-    previewType: "canvas",
-    metricValue: "60 FPS",
-    metricLabel: "Smooth inertia",
-  },
-  {
-    number: "04",
-    title: "Krypton Tokens",
-    category: "Design System",
-    tag: "Tokens",
-    previewType: "system",
-    metricValue: "100%",
-    metricLabel: "Type-safe tokens",
+    description: "Describe your second project here. Highlight key technical achievements, performance benchmarks, or design decisions.",
+    tags: ["React", "Node.js", "Docker", "REST API"],
+    githubUrl: "https://github.com/your-username/your-second-repo",
+    liveUrl: "https://your-second-project.com",
   },
 ];

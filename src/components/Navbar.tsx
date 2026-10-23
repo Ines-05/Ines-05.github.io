@@ -9,7 +9,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-bg)]/90 hairline-b transition-all">
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-bg)]/85 hairline-b transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-18 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link
@@ -24,18 +24,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Center: Live Status Indicator */}
-        <div className="hidden lg:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--color-hairline)] bg-[var(--color-surface)] eyebrow">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span className="text-zinc-400">{profile.location}</span>
-          <span className="text-zinc-700">/</span>
-          <span className="text-[var(--color-accent)]">{profile.status}</span>
-        </div>
-
-        {/* Desktop Navigation */}
+        {/* Clean Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 eyebrow">
           <Link href="/#work" className="hover:text-white transition-colors">
             Work
@@ -43,8 +32,8 @@ export function Navbar() {
           <Link href="/articles" className="hover:text-white transition-colors">
             Articles
           </Link>
-          <Link href="/#capabilities" className="hover:text-white transition-colors">
-            Capabilities
+          <Link href="/#stack" className="hover:text-white transition-colors">
+            Stack
           </Link>
           <a
             href={profile.socials.email}
@@ -67,12 +56,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden hairline-b bg-[var(--color-bg)] px-6 py-8 flex flex-col gap-6 eyebrow">
-          <div className="flex items-center gap-2 pb-4 hairline-b text-zinc-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
-            <span>{profile.status}</span>
-          </div>
-
+        <div className="md:hidden hairline-b bg-[var(--color-bg)] px-6 py-6 flex flex-col gap-5 eyebrow">
           <Link
             href="/#work"
             onClick={() => setIsOpen(false)}
@@ -90,16 +74,16 @@ export function Navbar() {
             <span>→</span>
           </Link>
           <Link
-            href="/#capabilities"
+            href="/#stack"
             onClick={() => setIsOpen(false)}
             className="text-base text-[var(--color-text)] hover:text-[var(--color-accent)] flex items-center justify-between"
           >
-            <span>03 // Capabilities &amp; Services</span>
+            <span>03 // Tech Stack</span>
             <span>→</span>
           </Link>
           <a
             href={profile.socials.email}
-            className="mt-4 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold text-xs tracking-wider uppercase"
+            className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold text-xs tracking-wider uppercase"
           >
             <span>Start a project</span>
             <ArrowUpRight className="w-4 h-4" />
