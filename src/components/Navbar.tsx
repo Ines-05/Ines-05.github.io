@@ -3,122 +3,107 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { GithubIcon } from "@/components/Icons";
 import { profile } from "@/data/profile";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-zinc-950/85 border-b border-zinc-800/80 transition-all">
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-        {/* Brand / Monogram */}
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-bg)]/90 hairline-b transition-all">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-18 flex items-center justify-between">
+        {/* Brand / Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2 font-mono text-sm tracking-tight text-zinc-100 hover:text-white transition-colors"
+          className="group flex items-center gap-2.5 font-bold tracking-tight text-sm uppercase text-[var(--color-text)]"
         >
-          <span className="w-6 h-6 border border-zinc-700 rounded flex items-center justify-center text-xs font-mono text-amber-400/90 group-hover:border-amber-400 transition-colors">
-            ◈
+          <span className="w-7 h-7 rounded border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] flex items-center justify-center text-[10px] font-mono text-[var(--color-accent)] group-hover:bg-[var(--color-accent)] group-hover:text-[var(--color-on-accent)] transition-all duration-300">
+            {profile.name.charAt(0)}{profile.surname.charAt(0)}
           </span>
-          <span className="font-semibold uppercase tracking-wider text-xs">
-            {profile.name} {profile.surname}
+          <span className="tracking-wide">
+            {profile.name} <span className="text-[var(--color-muted)] font-normal">{profile.surname}</span>
           </span>
         </Link>
 
         {/* Center: Live Status Indicator */}
-        <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full border border-zinc-800 bg-zinc-900/60 text-xs font-mono text-zinc-300">
+        <div className="hidden lg:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[var(--color-hairline)] bg-[var(--color-surface)] eyebrow">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
           </span>
           <span className="text-zinc-400">{profile.location}</span>
-          <span className="text-zinc-600">/</span>
-          <span className="text-emerald-400/90">{profile.status}</span>
+          <span className="text-zinc-700">/</span>
+          <span className="text-[var(--color-accent)]">{profile.status}</span>
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-zinc-400">
-          <Link href="/#work" className="hover:text-zinc-100 transition-colors flex items-center gap-1.5">
-            <span className="text-zinc-600 font-sans">01</span>
-            <span>Work</span>
+        <nav className="hidden md:flex items-center gap-8 eyebrow">
+          <Link href="/#work" className="hover:text-white transition-colors">
+            Work
           </Link>
-          <Link href="/articles" className="hover:text-zinc-100 transition-colors flex items-center gap-1.5">
-            <span className="text-zinc-600 font-sans">02</span>
-            <span>Articles</span>
+          <Link href="/articles" className="hover:text-white transition-colors">
+            Articles
           </Link>
-          <Link href="/#capabilities" className="hover:text-zinc-100 transition-colors flex items-center gap-1.5">
-            <span className="text-zinc-600 font-sans">03</span>
-            <span>Stack</span>
+          <Link href="/#capabilities" className="hover:text-white transition-colors">
+            Capabilities
           </Link>
-          <Link href="/#contact" className="hover:text-zinc-100 transition-colors flex items-center gap-1.5">
-            <span className="text-zinc-600 font-sans">04</span>
-            <span>Contact</span>
-          </Link>
-
-          <div className="h-4 w-px bg-zinc-800" />
-
-          {/* Social / External */}
           <a
-            href={profile.socials.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1 rounded border border-zinc-800 bg-zinc-900/40 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors"
+            href={profile.socials.email}
+            className="group inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--color-hairline-strong)] bg-[var(--color-surface)] hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)] transition-all duration-300 text-[11px]"
           >
-            <GithubIcon className="w-3.5 h-3.5" />
-            <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+            <span>Start a project</span>
+            <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </a>
         </nav>
 
         {/* Mobile menu toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 rounded border border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-900"
+          className="md:hidden p-2 rounded border border-[var(--color-hairline)] text-zinc-300 hover:text-white"
           aria-label="Toggle navigation"
         >
-          {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className="md:hidden border-b border-zinc-800 bg-zinc-950 px-6 py-6 flex flex-col gap-4 font-mono text-xs uppercase tracking-wider">
-          <div className="flex items-center gap-2 pb-3 border-b border-zinc-800/80 text-zinc-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-500"></span>
+        <div className="md:hidden hairline-b bg-[var(--color-bg)] px-6 py-8 flex flex-col gap-6 eyebrow">
+          <div className="flex items-center gap-2 pb-4 hairline-b text-zinc-400">
+            <span className="h-2 w-2 rounded-full bg-emerald-400"></span>
             <span>{profile.status}</span>
           </div>
 
           <Link
             href="/#work"
             onClick={() => setIsOpen(false)}
-            className="py-2 text-zinc-300 hover:text-white flex items-center justify-between"
+            className="text-base text-[var(--color-text)] hover:text-[var(--color-accent)] flex items-center justify-between"
           >
             <span>01 // Selected Work</span>
-            <span className="text-zinc-600">→</span>
+            <span>→</span>
           </Link>
           <Link
             href="/articles"
             onClick={() => setIsOpen(false)}
-            className="py-2 text-zinc-300 hover:text-white flex items-center justify-between"
+            className="text-base text-[var(--color-text)] hover:text-[var(--color-accent)] flex items-center justify-between"
           >
             <span>02 // Articles &amp; Writing</span>
-            <span className="text-zinc-600">→</span>
+            <span>→</span>
           </Link>
           <Link
             href="/#capabilities"
             onClick={() => setIsOpen(false)}
-            className="py-2 text-zinc-300 hover:text-white flex items-center justify-between"
+            className="text-base text-[var(--color-text)] hover:text-[var(--color-accent)] flex items-center justify-between"
           >
-            <span>03 // Tech Stack</span>
-            <span className="text-zinc-600">→</span>
+            <span>03 // Capabilities &amp; Services</span>
+            <span>→</span>
           </Link>
-          <Link
-            href="/#contact"
-            onClick={() => setIsOpen(false)}
-            className="py-2 text-zinc-300 hover:text-white flex items-center justify-between"
+          <a
+            href={profile.socials.email}
+            className="mt-4 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[var(--color-accent)] text-[var(--color-on-accent)] font-semibold text-xs tracking-wider uppercase"
           >
-            <span>04 // Contact</span>
-            <span className="text-zinc-600">→</span>
-          </Link>
+            <span>Start a project</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
         </div>
       )}
     </header>

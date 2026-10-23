@@ -10,25 +10,25 @@ export default async function ArticlesPage() {
   const articles = await getAllArticles();
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-20 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24 space-y-12">
       {/* Editorial Header */}
-      <div className="space-y-4 border-b border-zinc-800/80 pb-8">
-        <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-amber-400/90">
-          <span>● 02 // WRITING &amp; ARCHIVE</span>
+      <div className="space-y-4 hairline-b pb-8">
+        <div className="eyebrow text-[var(--color-accent)] font-semibold">
+          <span>● Archive // Engineering Notes</span>
         </div>
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white uppercase">
-          Articles &amp; Insights
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[var(--color-text)] uppercase">
+          Articles &amp; Writing
         </h1>
-        <p className="text-zinc-400 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Technical essays, architectural breakdowns, performance case studies, and engineering workflows.
+        <p className="text-[var(--color-muted)] text-base sm:text-lg max-w-2xl leading-relaxed">
+          Technical breakdowns, system architecture explorations, performance case studies, and modern frontend workflows.
         </p>
       </div>
 
       {/* Articles Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {articles.length === 0 ? (
-          <p className="text-zinc-500 font-mono text-xs uppercase tracking-wider col-span-2 py-16 text-center">
-            No articles found in archive.
+          <p className="text-[var(--color-label)] font-mono text-xs uppercase tracking-wider col-span-2 py-16 text-center">
+            No articles found in archive. Add .md files to content/articles!
           </p>
         ) : (
           articles.map((article, idx) => (
