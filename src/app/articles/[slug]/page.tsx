@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getArticleBySlug, getArticleSlugs } from "@/lib/articles";
+import { ReadingProgress } from "@/components/ReadingProgress";
 
 export async function generateStaticParams() {
   const slugs = getArticleSlugs();
@@ -42,8 +43,8 @@ export default async function ArticlePage({
 
   return (
     <article className="max-w-4xl mx-auto px-4 sm:px-8 py-16 sm:py-24 space-y-12">
-      {/* Back button */}
-      <div>
+      {/* Top Bar */}
+      <div className="flex items-center justify-between">
         <Link
           href="/articles"
           className="inline-flex items-center gap-2 eyebrow text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors group"
@@ -51,6 +52,7 @@ export default async function ArticlePage({
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
           <span>Return to archive</span>
         </Link>
+        <ReadingProgress />
       </div>
 
       {/* Article Header */}
@@ -79,7 +81,7 @@ export default async function ArticlePage({
             {article.tags.map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-[var(--color-hairline)] bg-[var(--color-surface)] text-[var(--color-muted)]"
+                className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full border border-[var(--color-hairline)] bg-[var(--color-surface)] text-[var(--color-muted)]"
               >
                 #{tag}
               </span>

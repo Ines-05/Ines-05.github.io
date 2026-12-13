@@ -1,20 +1,33 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { profile } from "@/data/profile";
 
 export function PageTransition() {
-  const [active, setActive] = useState(true);
+  const [phase, setPhase] = useState<"covering" | "revealing" | "done">("covering");
 
   useEffect(() => {
-    // Reveal animation on first load
-    const timer = setTimeout(() => {
-      setActive(false);
-    }, 700);
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      const immediate = window.setTimeout(() => setPhase("done"), 0);
+      return () => window.clearTimeout(immediate);
+    }
 
-    return () => clearTimeout(timer);
+    const startReveal = window.setTimeout(() => {
+      setPhase("revealing");
+    }, 180);
+
+    const finish = window.setTimeout(() => {
+      setPhase("done");
+    }, 1050);
+
+    return () => {
+      window.clearTimeout(startReveal);
+      window.clearTimeout(finish);
+    };
   }, []);
 
-  if (!active) return null;
+  if (phase === "done") return null;
 
   return (
     <div
@@ -24,13 +37,23 @@ export function PageTransition() {
       {[0, 1, 2, 3, 4].map((barIndex) => (
         <div
           key={barIndex}
-          className="flex-1 h-full bg-[var(--color-text)] -mr-px"
+          className="flex-1 h-full bg-[var(--color-obsidian)] -mr-px flex items-center justify-center"
           style={{
-            transform: active ? "translateY(0%)" : "translateY(-101%)",
-            transition: "transform 0.65s cubic-bezier(0.76, 0, 0.24, 1)",
-            transitionDelay: `${barIndex * 60}ms`,
+            transform: phase === "revealing" ? "translateY(-102%)" : "translateY(0%)",
+            transition: "transform 0.72s cubic-bezier(0.76, 0, 0.24, 1)",
+            transitionDelay: `${barIndex * 55}ms`,
           }}
-        />
+        >
+          {barIndex === 2 && (
+            <span
+              className="font-serif italic text-2xl sm:text-3xl text-[var(--color-bg)] transition-opacity duration-200"
+              style={{ opacity: phase === "covering" ? 1 : 0 }}
+            >
+              {profile.name.charAt(0)}
+              {profile.surname.charAt(0)}
+            </span>
+          )}
+        </div>
       ))}
     </div>
   );

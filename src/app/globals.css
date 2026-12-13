@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  /* Warm, bright paper tone — bright without being stark white */
-  --color-bg: #f6f2e8;
-  --color-surface: #fdfbf5;
-  --color-surface-hover: #efe9d9;
-  --color-text: #181a16;
-  --color-muted: #5c5a4d;
-  --color-subtle: #837f6e;
-  --color-label: #6b6858;
-  --color-hairline: rgba(24, 26, 22, 0.12);
-  --color-hairline-strong: rgba(24, 26, 22, 0.28);
-  --color-accent: #1f6f5c;
-  --color-accent-soft: rgba(31, 111, 92, 0.1);
-  --color-on-accent: #f6f2e8;
+  /* Warm archival paper tone + deep botanical ink + obsidian contrast surfaces */
+  --color-bg: #f5f1e6;
+  --color-surface: #fcfaf3;
+  --color-surface-hover: #ece6d5;
+  --color-obsidian: #111310;
+  --color-obsidian-surface: #1a1d18;
+  --color-obsidian-hairline: rgba(245, 241, 230, 0.14);
+  --color-text: #171916;
+  --color-muted: #555347;
+  --color-subtle: #7f7b6b;
+  --color-label: #676455;
+  --color-hairline: rgba(23, 25, 22, 0.12);
+  --color-hairline-strong: rgba(23, 25, 22, 0.28);
+  --color-accent: #1b6d5a;
+  --color-accent-bright: #3dd6a3;
+  --color-signal: #c8573b;
+  --color-accent-soft: rgba(27, 109, 90, 0.1);
+  --color-on-accent: #f5f1e6;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
   --spacing-gutter: clamp(20px, 4vw, 56px);
@@ -26,7 +31,8 @@
 }
 
 /* Lenis smooth scroll */
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
@@ -57,6 +63,12 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle archival paper grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(23, 25, 22, 0.045) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
 /* Hairline borders */
@@ -102,28 +114,47 @@ body {
 @keyframes kineticReveal {
   0% {
     transform: translateY(115%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
   }
   100% {
     transform: translateY(0%);
+    opacity: 1;
   }
 }
 
-/* Hero Portrait Reveal — follows the name's kinetic reveal */
+/* Hero Portrait Reveal */
 .photo-reveal {
-  transform: translateY(10%) scale(1.08);
+  transform: translateY(8%) scale(1.06);
   opacity: 0;
   animation: photoReveal 1s var(--ease-out) forwards;
 }
 
 @keyframes photoReveal {
   0% {
-    transform: translateY(10%) scale(1.08);
+    transform: translateY(8%) scale(1.06);
     opacity: 0;
   }
   100% {
     transform: translateY(0%) scale(1);
     opacity: 1;
   }
+}
+
+/* Slow rotating editorial seal */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 24s linear infinite;
 }
 
 /* Infinite Marquee Band */
@@ -140,35 +171,48 @@ body {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marqueeScroll 24s linear infinite;
+  animation: marqueeScroll 28s linear infinite;
 }
 
 .marquee-track:hover {
   animation-play-state: paused;
 }
 
+/* Outlined editorial stroke text for Marquee */
+.marquee-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.25px var(--color-text);
+  opacity: 0.55;
+  transition: opacity 0.25s ease, -webkit-text-fill-color 0.25s ease;
+}
+
+.marquee-outline:hover {
+  opacity: 1;
+  -webkit-text-fill-color: var(--color-accent);
+  -webkit-text-stroke: 1.25px var(--color-accent);
+}
+
 /* Diamond Icon in Marquee */
 .marquee-diamond {
   background: var(--color-accent);
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   transform: rotate(45deg);
   display: inline-block;
   flex-shrink: 0;
 }
 
-/* Up-Close Drag / Horizontal Strip */
-.up-close-scroll {
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 8px var(--spacing-gutter);
-}
-.up-close-scroll::-webkit-scrollbar {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-char,
+  .photo-reveal {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .marquee-track,
+  .animate-spin-slow {
+    animation: none !important;
+  }
 }
 
 /* Markdown Article Prose */
@@ -178,21 +222,30 @@ body {
   font-size: 1.125rem;
 }
 
-.prose h1, .prose h2, .prose h3, .prose h4 {
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
   color: var(--color-text);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   margin-top: 2.5rem;
   margin-bottom: 1rem;
 }
 
-.prose h1 { font-size: 2.25rem; line-height: 1.1; }
+.prose h1 {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
 .prose h2 {
   font-size: 1.65rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--color-hairline);
 }
-.prose h3 { font-size: 1.35rem; }
+.prose h3 {
+  font-size: 1.35rem;
+}
 
 .prose p {
   margin-bottom: 1.5rem;
@@ -206,22 +259,22 @@ body {
 }
 
 .prose a:hover {
-  color: #ffffff;
+  color: var(--color-signal);
 }
 
 .prose pre {
-  background-color: var(--color-text);
-  border: 1px solid var(--color-hairline);
-  border-radius: 6px;
+  background-color: var(--color-obsidian);
+  border: 1px solid var(--color-obsidian-hairline);
+  border-radius: 10px;
   padding: 1.25rem;
   overflow-x: auto;
   margin: 2rem 0;
   font-size: 0.925rem;
-  color: #e4e4e7;
+  color: #edeae4;
 }
 
 .prose code {
-  background-color: rgba(24, 26, 22, 0.06);
+  background-color: rgba(23, 25, 22, 0.06);
   color: var(--color-accent);
   padding: 0.2rem 0.4rem;
   border-radius: 4px;
@@ -235,13 +288,18 @@ body {
   padding: 0;
 }
 
-.prose ul, .prose ol {
+.prose ul,
+.prose ol {
   margin-left: 1.75rem;
   margin-bottom: 1.5rem;
 }
 
-.prose ul { list-style-type: square; }
-.prose ol { list-style-type: decimal; }
+.prose ul {
+  list-style-type: square;
+}
+.prose ol {
+  list-style-type: decimal;
+}
 
 .prose li {
   margin-bottom: 0.6rem;
