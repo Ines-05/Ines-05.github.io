@@ -1,10 +1,13 @@
-export function ResearchNotebook() {
+import { text, type Lang } from "@/data/i18n";
+
+export function ResearchNotebook({ lang }: { lang: Lang }) {
+  const { research: t, soon } = text[lang];
   return <section id="research" className="coming-section coming-research" aria-labelledby="research-title">
-    <span className="editorial-label">02 / RESEARCH</span>
+    <span className="editorial-label">{t.label}</span>
     <div className="coming-heading">
-      <h2 id="research-title">Research <i>notebook.</i></h2>
-      <span className="coming-badge">Coming soon</span>
+      <h2 id="research-title">{t.title} <i>{t.accent}</i></h2>
+      <span className="coming-badge">{soon}</span>
     </div>
-    <p>A space for research notes, experiments, and questions I’m exploring.</p>
+    <p>{t.text}</p>
   </section>;
 }

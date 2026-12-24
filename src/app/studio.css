@@ -307,3 +307,77 @@ details[open]>:not(summary) { animation:reveal .35s ease-out }
 .coming-section>p { max-width:52ch; font-size:16px; line-height:1.7; color:#b6b1bf }
 .coming-articles>p { color:#796f82 }
 @media(max-width:600px) { .coming-heading { align-items:start; flex-direction:column; gap:18px } }
+
+/* Selected work: a paper deck whose front card opens as you scroll. */
+.work { background:#0b0b10; color:#f7f5fb; padding:clamp(56px,7vw,100px) max(20px,5vw) }
+.work-heading,.work-stack { max-width:1240px; margin-inline:auto }
+.work-heading>span { font:11px var(--font-mono); color:#a7a3b3; letter-spacing:.12em }
+.work-heading h2 { font:400 clamp(32px,3.7vw,54px)/1.08 Georgia; letter-spacing:-.045em; margin-top:16px }
+.work-heading i { color:#c8b4ee }
+.work-stack { display:grid; gap:40px; margin-top:40px }
+.work-card { border-radius:8px; background:var(--paper); color:#22202a; box-shadow:0 12px 28px #0005 }
+.card-face { display:none }
+.card-open { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:clamp(24px,3vw,44px); padding:clamp(20px,2.6vw,36px) }
+.work-visual { min-width:0; display:flex; flex-direction:column; justify-content:center; gap:10px }
+.work-visual>a { display:block; border-radius:8px; overflow:hidden; border:1px solid #32274535 }
+.work-visual img { display:block; width:100%; height:auto; transition:transform .4s }
+.work-visual>a:hover img { transform:scale(1.025) }
+.work-visual figcaption { font:11px/1.5 var(--font-mono); color:#594b6a }
+.visual-panel { background:#15121d; color:#f2eefa; border-radius:8px; padding:clamp(18px,2.4vw,32px); aspect-ratio:64/43; display:flex; flex-direction:column; justify-content:center; gap:12px }
+.visual-panel svg { width:100%; height:auto; min-height:0 }
+.work-visual>a.visual-logo { display:flex; align-items:center; justify-content:center; gap:clamp(10px,1.6vw,22px); aspect-ratio:64/43; border-radius:8px; background:#15121d; color:#c4afff }
+.visual-logo svg { width:clamp(64px,9vw,130px); height:auto }
+.visual-logo span { font:600 clamp(44px,6vw,92px)/1 var(--font-sans); letter-spacing:-.04em }
+@media(max-width:700px) { .visual-logo { aspect-ratio:auto; min-height:150px } }
+.visual-label { font:11px var(--font-mono); text-transform:uppercase; letter-spacing:.12em; color:#a9a1ba }
+.visual-flow { list-style:none; margin:0; padding:0; display:grid; gap:20px }
+.visual-flow li { position:relative; text-align:center; padding:9px 14px; border:1px solid #c4afff66; border-radius:8px; background:#c4afff14; font-size:14px }
+.visual-flow li+li::before { content:"↓"; position:absolute; bottom:100%; left:50%; translate:-50% 0; color:#c4afff; line-height:20px }
+.visual-note { font-size:13px; line-height:1.5; color:#c9b8df; text-align:center }
+.work-meta { font:10px/1.6 var(--font-mono); text-transform:uppercase; letter-spacing:.1em; color:#594b6a }
+.work-body h3 { font:400 clamp(28px,2.8vw,40px)/1.08 Georgia; letter-spacing:-.04em; margin:10px 0 }
+.work-description { font-size:17px; line-height:1.65 }
+.work-tags { list-style:none; margin:24px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px }
+.work-tags li { font:10px var(--font-mono); padding:5px 9px; border:1px solid #32274540; border-radius:20px }
+.work-links { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px }
+.work-links a { display:flex; align-items:center; gap:8px; min-height:44px; padding:0 20px; border-radius:30px; background:#22202a; color:white; font-size:13px }
+.work-links a:hover { background:#6645b5 }
+/* The deck: cards share one spot while the page scrolls past. */
+.work.deck { position:relative; height:calc(var(--count) * 105svh + 100svh); padding-block:0 }
+.work-anchor { position:absolute; left:0 }
+.deck .work-stage { position:sticky; top:0; height:100svh; overflow:clip; display:flex; flex-direction:column; padding-block:28px 12px; box-sizing:border-box }
+.deck .work-heading,.deck .work-stack { width:100% }
+.deck .work-heading h2 { font-size:clamp(28px,3vw,44px); margin-top:8px }
+.deck .work-stack { position:relative; display:block; flex:1; min-height:0; margin-top:16px }
+.deck .work-card {
+  position:absolute; left:50%; top:50%; translate:-50% -50%; overflow:hidden;
+  width:min(350px,88%); height:min(370px,100%); transform-origin:50% 90%; will-change:transform,opacity;
+  transition:width .45s ease,height .45s ease;
+}
+.deck .work-card.is-open { width:100%; height:min(560px,100%) }
+.deck .card-face { position:absolute; inset:0; display:flex; flex-direction:column; padding:25px; cursor:pointer; transition:opacity .2s .15s }
+.face-title { font:400 36px/1.03 Georgia; letter-spacing:-.04em; margin-top:12px; max-width:11ch }
+.deck .card-open { position:absolute; inset:0; align-content:center; overflow-y:auto; scrollbar-width:thin; opacity:0; visibility:hidden; transition:opacity .15s,visibility .15s }
+.deck .is-open .card-face { opacity:0; visibility:hidden; transition:opacity .15s }
+.deck .is-open .card-open { opacity:1; visibility:visible; transition:opacity .25s .3s,visibility 0s .3s }
+.work-dots { display:flex; justify-content:center; margin-top:14px }
+.work-dots button { width:34px; height:30px; display:grid; place-items:center; cursor:pointer }
+.work-dots span { width:6px; height:6px; border-radius:4px; background:#777180; transition:width .3s,background .3s }
+.work-dots [aria-current] span { width:22px; background:#d3bbfa }
+@media(max-width:700px) {
+  .card-open { grid-template-columns:minmax(0,1fr) }
+  .visual-panel { aspect-ratio:auto }
+  .deck .card-open { gap:14px; padding:16px; align-content:start }
+  .deck .visual-panel { padding:14px; gap:6px }
+  .deck .visual-panel svg { max-height:70px }
+  .deck .visual-flow { gap:14px }
+  .deck .visual-flow li { padding:4px 10px; font-size:12px }
+  .deck .visual-flow li+li::before { line-height:14px; font-size:11px }
+  .deck .work-visual { gap:6px }
+  .deck .work-visual>a { max-height:150px }
+  .deck .work-body h3 { font-size:26px; margin:6px 0 }
+  .deck .work-description { font-size:13px; line-height:1.45 }
+  .deck .work-tags { display:none }
+  .deck .work-links { margin-top:10px }
+}
+.lang-switch { font:12px var(--font-mono); letter-spacing:.1em; padding:5px 10px; border:1px solid #ffffff40; border-radius:20px }
